@@ -172,3 +172,10 @@ a{color:var(--deep)}
 .more-recipes{margin-top:56px}
 @media(max-width:900px){.recipe{grid-template-columns:1fr;padding:28px 22px;border-radius:28px}.recipe-side{position:static;max-width:340px;margin:0 auto}}
 @media print{.sage-navigation,.foot,.recipe-side,.more-recipes,.print-btn{display:none!important}.recipe{display:block;border:0;box-shadow:none;padding:0;background:#fff}body{background:#fff}}
+
+/* Recipe category filter */
+.cat-filter{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.cat-filter button{font:600 15px Arial,sans-serif;padding:9px 18px;border-radius:999px;border:1px solid var(--line,#d9d2c3);background:#fff;color:var(--ink,#334d42);cursor:pointer;transition:background .15s,color .15s}
+.cat-filter button:hover{border-color:var(--clay,#a0523d)}
+.cat-filter button[aria-pressed="true"]{background:var(--clay,#a0523d);border-color:var(--clay,#a0523d);color:#fff}
+.pcard[hidden]{display:none}
