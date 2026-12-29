@@ -179,3 +179,5 @@ a{color:var(--deep)}
 .cat-filter button:hover{border-color:var(--clay,#a0523d)}
 .cat-filter button[aria-pressed="true"]{background:var(--clay,#a0523d);border-color:var(--clay,#a0523d);color:#fff}
 .pcard[hidden]{display:none}
+/* Christmas season switch: delete this one rule in September to bring all the Christmas promotions back. */
+.xmas-season{display:none!important}

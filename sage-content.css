@@ -52,3 +52,5 @@ a:focus-visible,button:focus-visible{outline:3px solid #46665b;outline-offset:4p
 .search-results .sr-snippet{margin:6px 0 0;font:15px/1.6 Arial,sans-serif;color:#4c5d55}
 .search-results mark{background:#f6e3c8;color:inherit;padding:0 2px;border-radius:3px}
 @media(max-width:600px){.site-search button{padding:12px 16px}}
+/* Christmas season switch: delete this one rule in September to bring all the Christmas promotions back. */
+.xmas-season{display:none!important}

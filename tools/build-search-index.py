@@ -7,6 +7,23 @@ It reads every .html page and saves its title, summary, section and text.
 import glob, html, json, os, re
 
 SKIP = {"search.html", "googlef5adec181e726c68.html", "privacy.html"}
+# Hidden until next Christmas season: empty this set in September to put them back in search
+SEASONAL = {
+    "calm-christmas-planner.html",
+    "christmas-gift-guide.html",
+    "christmas-planner-spreadsheet.html",
+    "christmas.html",
+    "dear-sage-christmas-baking-ahead.html",
+    "dear-sage-how-to-tell-family-cut-back-christmas-gifts.html",
+    "free-christmas-recipe-cards.html",
+    "recipe-christmas-gumdrop-bars.html",
+    "recipe-cranberry-crumble-bars.html",
+    "recipe-devils-food-cake-peppermint-frosting.html",
+    "recipe-festive-fruitcake-bars.html",
+    "recipe-festive-gingersnaps.html",
+    "recipe-no-bake-chocolate-snowballs.html",
+    "recipe-snow-log.html",
+}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -39,7 +56,7 @@ def section_for(name, s):
 pages = []
 for path in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
     name = os.path.basename(path)
-    if name in SKIP:
+    if name in SKIP or name in SEASONAL:
         continue
     s = open(path, encoding="utf-8").read()
     if re.search(r'<meta name="robots" content="[^"]*noindex', s, re.I):
@@ -54,6 +71,8 @@ for path in sorted(glob.glob(os.path.join(ROOT, "*.html"))):
     # Start the text after the main heading, so snippets skip labels like "Ask The Dancing Sage"
     body = re.split(r"</h1>", body, maxsplit=1, flags=re.I)[-1]
     body = re.sub(r"<(script|style|nav|footer|aside)\b.*?</\1>", " ", body, flags=re.S | re.I)
+    if SEASONAL:
+        body = re.sub(r'<(section|div|p|span|a) class="xmas-season[^>]*>.*?</\1>', " ", body, flags=re.S)
     text = clean(body)[:3000]
     pages.append({
         "url": name if name != "index.html" else "./",
